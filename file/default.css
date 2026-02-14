@@ -1,0 +1,257 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, #1a0a14 0%, #2d1020 50%, #1a0a14 100%);
+  color: white;
+  font-size: 14px;
+  font-family: 'Georgia', serif;
+}
+
+a {
+  color: white;
+  font-size: 14px;
+}
+
+#main {
+  width: 100vw;
+  height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
+  min-height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+#wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#text {
+  width: 380px;
+  max-width: 90%;
+  position: absolute;
+  left: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+#code {
+  display: none;
+  color: #ffd1dc;
+  font-size: 20px;
+  line-height: 36px;
+  font-weight: 500;
+  font-style: italic;
+  text-shadow: 0 0 20px rgba(255, 105, 180, 0.8), 0 0 40px rgba(255, 20, 147, 0.4);
+  letter-spacing: 0.5px;
+}
+#clock-box {
+  position: absolute;
+  left: 60px;
+  top: 550px;
+  font-size: 28px;
+  display: none;
+}
+#clock-box a {
+  font-size: 28px;
+  text-decoration: none;
+}
+#clock {
+  margin-left: 48px;
+}
+#clock .digit {
+  font-size: 64px;
+}
+#canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+#error {
+  margin: 0 auto;
+  text-align: center;
+  margin-top: 60px;
+  display: none;
+}
+.hand {
+  cursor: pointer;
+}
+.say {
+  margin-left: 5px;
+  display: block;
+  margin-bottom: 12px;
+  opacity: 0.95;
+}
+
+/* Typewriter cursor styling */
+.typewriter-cursor {
+  display: inline-block;
+  color: #ff69b4;
+  font-weight: normal;
+  margin-left: 2px;
+  animation: cursorBlink 0.8s ease-in-out infinite;
+}
+
+.typewriter-cursor.blink {
+  animation: cursorBlink 1s ease-in-out infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.space {
+  margin-right: 150px;
+}
+
+#message-box{
+  position: absolute;
+  margin-top:450px;
+  font-size: 25px;
+  font-family: monospace;
+
+}
+
+/* Start button styling */
+#start-button-wrapper {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
+
+#start-button {
+  padding: 14px 32px;
+  border-radius: 999px;
+  border: 2px solid #ff1493;
+  background: linear-gradient(135deg, #ff1493, #ff69b4, #ff6b6b);
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(255, 20, 147, 0.8), 0 0 50px rgba(255, 105, 180, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+#start-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px rgba(255, 20, 147, 1), 0 0 80px rgba(255, 105, 180, 0.6);
+  filter: brightness(1.15);
+  animation: none;
+}
+
+#start-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 20px rgba(255, 20, 147, 0.6);
+}
+
+/* Mobile Responsive Styles */
+@media screen and (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  #main {
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+  }
+
+  #wrap {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  #canvas {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: calc(var(--vh, 1vh) * 100) !important;
+    min-height: 100% !important;
+    z-index: 1;
+  }
+
+  #text {
+    position: relative;
+    width: 90%;
+    max-width: none;
+    left: auto;
+    top: auto;
+    transform: none;
+    margin: 0 auto;
+    padding: 30px 15px;
+    padding-top: 55vh;
+    z-index: 10;
+  }
+
+  #code {
+    font-size: 16px;
+    line-height: 28px;
+    text-align: center;
+    background: rgba(20, 5, 15, 0.7);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+  }
+
+  #start-button {
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+
+  .say {
+    margin-left: 0;
+    display: block;
+    margin-bottom: 10px;
+  }
+}
+
+/* Extra small devices */
+@media screen and (max-width: 480px) {
+  #text {
+    padding-top: 50vh;
+    width: 95%;
+  }
+
+  #code {
+    font-size: 14px;
+    line-height: 24px;
+    padding: 15px;
+  }
+
+  #start-button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}

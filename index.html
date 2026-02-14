@@ -1,0 +1,135 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Valentine's Day 💕</title>	    
+    <link type="text/css" rel="stylesheet" href="file/default.css">
+    <script type="text/javascript" src="file/jquery.min.js"></script>
+    <script type="text/javascript" src="file/jscex.min.js"></script>
+    <script type="text/javascript" src="file/jscex-parser.js"></script>
+    <script type="text/javascript" src="file/jscex-jit.js"></script>
+    <script type="text/javascript" src="file/jscex-builderbase.min.js"></script>
+    <script type="text/javascript" src="file/jscex-async.min.js"></script>
+    <script type="text/javascript" src="file/jscex-async-powerpack.min.js"></script>
+    <script type="text/javascript" src="file/function.js" charset="utf-8"></script>
+    <script type="text/javascript" src="file/tree.js" charset="utf-8"></script>
+    <script>
+        function playAudio() {
+            var audio = document.getElementById("myAudio");
+            audio.play();
+        }
+    </script>
+</head>
+<body>
+    <div id="main">
+        <div id="error"><a href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI">Chrome</a> (<a href="http://firefox.com.cn/download/">Firefox</a>)</div>
+        <audio height="100" width="100" id="myAudio">
+            <source src="acousticbreeze.mp3" type="audio/mp3" />
+            <embed height="100" width="100" src="acousticbreeze.mp3" />
+        </audio>
+
+        <!-- Start button to begin text + music together -->
+        <div id="start-button-wrapper">
+            <button id="start-button">💕 Open Your Heart 💕</button>
+        </div>
+
+        <div id="wrap">
+            <div id="text">
+                <div id="code">
+                    <span class="say">My Dearest Valentine,</span><br>
+                    <span class="say">On this special day, I just want to say how much I appreciate having you in my life....</span><br>
+                    <span class="say">You bring happiness, calm, and a lot of good moments that I truly value. 💕</span><br>
+                    <span class="say">Your smile makes tough days easier, and spending time with you is always something I look forward to. 💗</span><br>
+                    <span class="say">Thank you for being supportive, kind, and simply yourself. 💖</span><br>
+                    <span class="say">I’m really grateful for what we share. 🙂</span><br>
+                    <span class="say">Happy Valentine's Day, my love!</span><br>
+                </div>
+            </div>
+            <div id="clock-box">
+                <span id="clock">577 days 0 hours 0 minutes 0 seconds</span> <!-- Change to "6940 days..." if needed -->
+            </div>
+            <canvas id="canvas" width="1100" height="680"></canvas>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        var canvas = $('#canvas');
+
+        if (!canvas[0].getContext) {
+            $("#error").show();
+            return false;
+        }
+
+        // Function to get true viewport height (fixes mobile browser issues)
+        function getViewportSize() {
+            var w = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+            var h = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+            // On mobile, use screen height as fallback
+            if (window.screen && window.screen.height && h < window.screen.height * 0.7) {
+                h = window.screen.height;
+            }
+            return { width: w, height: h };
+        }
+
+        // Full viewport canvas
+        var viewport = getViewportSize();
+        var width = viewport.width;
+        var height = viewport.height;
+        
+        canvas[0].width = width;
+        canvas[0].height = height;
+        canvas.css({ width: width + 'px', height: height + 'px' });
+
+        // Set CSS variable for mobile viewport height
+        document.documentElement.style.setProperty('--vh', (height * 0.01) + 'px');
+
+        // Handle resize and orientation change
+        function handleResize() {
+            viewport = getViewportSize();
+            width = viewport.width;
+            height = viewport.height;
+            canvas[0].width = width;
+            canvas[0].height = height;
+            canvas.css({ width: width + 'px', height: height + 'px' });
+            tree.width = width;
+            tree.height = height;
+            document.documentElement.style.setProperty('--vh', (height * 0.01) + 'px');
+        }
+
+        $(window).on('resize orientationchange', handleResize);
+        // Also update after a short delay (helps with mobile browser chrome)
+        setTimeout(handleResize, 100);
+        setTimeout(handleResize, 500);
+
+        // Create Valentine heart animation
+        var tree = new Tree(canvas[0], width, height);
+
+        // Basic requestAnimationFrame polyfill
+        var raf = window.requestAnimationFrame ||
+                  window.webkitRequestAnimationFrame ||
+                  window.mozRequestAnimationFrame ||
+                  function (cb) { return setTimeout(cb, 1000 / 60); };
+
+        function animate() {
+            tree.update();
+            raf(animate);
+        }
+
+        // Start animations (tree runs in the background)
+        animate();
+
+        // Wait for button click to start text + audio together
+        $("#start-button").on("click touchstart", function (e) {
+            e.preventDefault();
+            // Hide the button once used
+            $("#start-button-wrapper").fadeOut(400);
+            // Start audio and text at the same time
+            playAudio();
+            $("#code").show().typewriter();
+        });
+    })();
+    </script>
+</body>
+</html>
